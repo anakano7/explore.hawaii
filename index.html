@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Explore Hawaiʻi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -100,9 +104,113 @@
         Learning about local history and Hawaiian place names
         can help deepen your understanding of the islands.
     </p>
+    <section aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Compare the Islands</h2>
+    <p>Compare the places introduced on this website.</p>
+
+    <div class="table-scroll">
+        <table>
+            <caption>Places to explore on four Hawaiian islands</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Island</th>
+                    <th scope="col">Featured Places</th>
+                    <th scope="col">Explore More</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Oʻahu</th>
+                    <td>Waikīkī, Diamond Head, North Shore</td>
+                    <td><a href="oahu.html">Oʻahu guide</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">Maui</th>
+                    <td>Haleakalā, Hāna, Kāʻanapali</td>
+                    <td><a href="maui.html">Maui guide</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">Kauaʻi</th>
+                    <td>Waimea Canyon, Nāpali Coast, Poʻipū</td>
+                    <td><a href="kauai.html">Kauaʻi guide</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">Hawaiʻi Island</th>
+                    <td>Hawaiʻi Volcanoes National Park, Hilo, Kailua-Kona</td>
+                    <td><a href="hawaii.html">Hawaiʻi Island guide</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<section aria-labelledby="finder-heading">
+    <h2 id="finder-heading">Find Your Island</h2>
+    <p>Choose an interest to get an island suggestion.</p>
+
+    <form id="island-form">
+        <label for="interest">What would you like to explore?</label>
+        <select id="interest" name="interest" class="form-select" required>
+            <option value="">Choose an interest</option>
+            <option value="oahu">Beaches and city sights</option>
+            <option value="maui">Mountain landscapes and coastal towns</option>
+            <option value="kauai">Canyons and green coastlines</option>
+            <option value="hawaii">Volcanoes and island history</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Show My Suggestion</button>
+    </form>
+
+    <p id="island-result" role="status"></p>
+</section>
+<section aria-labelledby="video-heading">
+    <h2 id="video-heading">See Hawaiʻi in Motion</h2>
+    <p>Watch this video for another look at Hawaiʻi.</p>
+
+    <div class="video-wrapper">
+        <iframe
+            src="https://www.youtube.com/embed/9enNVmZ3z8k"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Hawaiʻi video on YouTube"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <p>
+        <a href="https://www.youtube.com/watch?v=9enNVmZ3z8k">
+            Watch the original video on YouTube
+        </a>
+    </p>
+</section>
 </main>
     <footer>
         <p>Explore Hawaiʻi — A student website project.</p>
     </footer>
+    <script>
+    const suggestions = {
+        oahu: ["Oʻahu", "oahu.html"],
+        maui: ["Maui", "maui.html"],
+        kauai: ["Kauaʻi", "kauai.html"],
+        hawaii: ["Hawaiʻi Island", "hawaii.html"]
+    };
+
+    document.getElementById("island-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const choice = document.getElementById("interest").value;
+        const island = suggestions[choice];
+
+        if (!island) return;
+
+        const result = document.getElementById("island-result");
+        result.textContent = "Your suggested island is " + island[0] + "! ";
+
+        const link = document.createElement("a");
+        link.href = island[1];
+        link.textContent = "Explore this island";
+        result.appendChild(link);
+    });
+</script>
 </body>
 </html>
